@@ -116,33 +116,11 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# custom stuff - dev
-#export PATH=$PATH:/home/paul/bin:/home/paul/code/gsm-tools/gsm_supermon:/home/paul/code/flabs_utils/flabs_utils/bin/linux
-#export PYTHONPATH=$PYTHONPATH:/home/paul/code/flabs_utils:/home/paul/code/gsm-tools
-
 # custom stuff - class
 export PATH=$PATH:/home/paul/bin:/home/paul/code/flabs_class_utils/bin/linux
 
-# add gsm-tools CLI
-export PYTHONPATH=$PYTHONPATH:/home/paul/code/gsm-tools
-export PYTHONPATH=$PYTHONPATH:/home/paul/code/siggen
-export PATH=$PATH:/home/paul/code/gsm-tools/gsm_supermon
-export PATH=$PATH:/home/paul/code/gsm-tools/gsm_finder
-export PATH=$PATH:/home/paul/code/gsm-tools/utils
-export PATH=$PATH:/home/paul/code/flabs_class_utils
-export PATH=$PATH:/home/paul/code/siggen/py
-
-# for rpi
-alias rfbox='ssh pi@factoria.local'
-
-alias wgsm='wireshark -k -f udp -Y gsmtap -i lo'
-
-
 # Created by `pipx` on 2024-05-29 02:38:44
 export PATH="$PATH:/home/paul/.local/bin"
-
-# activate radioconda
-alias radioconda='eval "$(/home/paul/radioconda/bin/conda shell.bash hook)"'
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -153,3 +131,14 @@ export NVM_DIR="$HOME/.nvm"
 
 # for cursor
 export PATH="$HOME/.local/bin:$PATH"
+
+# this may not exist, if so, skip it
+LOCAL_BASH="$HOME/bin/bashrc_local.sh"
+if [[ -f "$LOCAL_BASH" ]]; then
+  echo "Sourcing local bash file: $LOCAL_BASH"
+  source "$LOCAL_BASH"
+else
+  echo "No local bash found at $LOCAL_BASH, skipping"
+  cat $LOCAL_BASH
+fi
+
